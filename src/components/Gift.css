@@ -1,0 +1,55 @@
+.gift {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(0.25rem, 2vw, 1rem);
+  margin: 0.25rem 0 0.5rem;
+}
+
+.gift__item {
+  transform-origin: bottom center;
+}
+
+/* Each drifts on its own clock so the pair never looks pinned. */
+.gift__item--bouquet {
+  animation: giftFloatA 6s ease-in-out infinite 1.4s;
+}
+
+.gift__item--box {
+  animation: giftFloatB 7s ease-in-out infinite 1.8s;
+}
+
+.gift__svg {
+  display: block;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.5));
+}
+
+.gift__svg--bouquet {
+  width: clamp(5.5rem, 26vw, 7.5rem);
+  height: auto;
+}
+
+.gift__svg--box {
+  width: clamp(5.25rem, 25vw, 7rem);
+  height: auto;
+}
+
+@keyframes giftFloatA {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-4deg);
+  }
+}
+
+@keyframes giftFloatB {
+  0%,
+  100% {
+    transform: translateY(0) rotate(5deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
+}

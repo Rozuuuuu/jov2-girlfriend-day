@@ -87,11 +87,15 @@ export default function HoldMeButton({ onPrime, onComplete }) {
           style={{ transform: `scaleX(${progress})` }}
         />
         <span className="hold-me__label">
-          {holding ? "Don't let go…" : "Hold me please, I want to take you and guide you"}
+          {holding
+            ? "I've got you. Don't let go…"
+            : "Hold me please, I want to take you and guide you"}
         </span>
       </motion.button>
 
-      <p className="hold-me__caption">press and hold</p>
+      <p className="hold-me__caption">
+        {holding ? "ako ni" : "press and hold"}
+      </p>
     </motion.div>
   );
 }

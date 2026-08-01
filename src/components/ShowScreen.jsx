@@ -32,9 +32,13 @@ export default function ShowScreen({ isPlaying, onStart }) {
           </header>
 
           <div className="show__idle">
-            <p className="show__lede">
-              Everything I wanted to say, in the order it happened.
-            </p>
+            <div className="show__lede">
+              <p>Wala man ko ara Cebu karon.</p>
+              <p className="show__lede-sub">
+                So hold this instead, and act like it&rsquo;s me. I&rsquo;ll take it
+                from there.
+              </p>
+            </div>
           </div>
         </>
       )}

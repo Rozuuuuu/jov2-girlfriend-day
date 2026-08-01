@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { RotateCcw } from "lucide-react";
 import { beats } from "../data/beats";
 import { chapters } from "../data/chapters";
+import Gift from "./Gift";
 import "./CinematicShow.css";
 
 const EASE = [0.2, 0.8, 0.2, 1];
@@ -147,10 +148,21 @@ export default function CinematicShow() {
             >
               Happy Girlfriend&rsquo;s Day
             </motion.h2>
+            <Gift delay={1} />
+
+            <motion.p
+              className="cine__gift-line"
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.9, delay: 1.9 }}
+            >
+              Here&rsquo;s a chocolate and flowers for you.
+            </motion.p>
+
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 1, delay: 1.1 }}
+              transition={{ duration: 1, delay: 2.5 }}
             >
               I&rsquo;d hold your hand through all of it again.
             </motion.p>
@@ -162,7 +174,7 @@ export default function CinematicShow() {
               }}
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 1.9 }}
+              transition={{ duration: 0.8, delay: 3.2 }}
             >
               <RotateCcw size={16} />
               <span>Watch it again</span>
