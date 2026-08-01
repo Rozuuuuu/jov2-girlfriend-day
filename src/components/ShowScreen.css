@@ -1,0 +1,58 @@
+.show {
+  position: relative;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.show__bar {
+  position: relative;
+  z-index: 30;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: calc(10px + var(--safe-top)) 1.25rem 0;
+}
+
+.show__bar-icon,
+.show__bar-spacer {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--color-deep-rose);
+  flex-shrink: 0;
+}
+
+.show__title {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 7.5vw, 2.3rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-rose);
+}
+
+/* Centred block between the bar and the CTA. */
+.show__idle {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 1rem 2rem 10rem;
+}
+
+.show__lede {
+  margin: 0;
+  max-width: 21rem;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.2rem, 5vw, 1.45rem);
+  line-height: 1.65;
+  color: var(--color-muted);
+}

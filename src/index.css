@@ -1,0 +1,103 @@
+:root {
+  --color-blush: #ffd1dc;
+  --color-cream: #fffdf5;
+  --color-rose: #a62639;
+  --color-deep-rose: #b7102a;
+  --color-gold: #d4af37;
+  --color-ink: #2f1314;
+  --color-muted: #7b5455;
+
+  /* Four roles, each with a distinct job.
+     script  = hero titles only, never below ~2rem
+     display = section and chapter headings
+     serif   = the letter itself, built for reading
+     sans    = micro-labels, buttons, captions */
+  --font-script: "Great Vibes", "Segoe Script", cursive;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-serif: "EB Garamond", Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-soft: 0 4px 20px rgba(166, 38, 57, 0.12);
+  --shadow-lift: 0 8px 30px rgba(166, 38, 57, 0.18);
+
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+
+  /* Fibre noise, laid over paper surfaces at low opacity. */
+  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  background: linear-gradient(135deg, var(--color-blush) 0%, var(--color-cream) 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 18s ease infinite;
+  overscroll-behavior-y: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+#root {
+  min-height: 100dvh;
+  position: relative;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  body {
+    animation: none;
+  }
+}

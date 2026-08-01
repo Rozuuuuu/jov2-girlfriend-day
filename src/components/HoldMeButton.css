@@ -1,0 +1,73 @@
+.hold-me {
+  position: fixed;
+  right: 20px;
+  bottom: calc(28px + var(--safe-bottom));
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  transform-origin: bottom right;
+}
+
+.hold-me__btn {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  max-width: 220px;
+  min-height: 48px;
+  padding: 1rem 1.5rem;
+  border-radius: 999px;
+  background: var(--color-deep-rose);
+  color: var(--color-cream);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: var(--shadow-lift);
+  text-align: left;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Sweeps left to right as the hold builds. */
+.hold-me__fill {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, var(--color-gold), #f0d071);
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.08s linear;
+  opacity: 0.9;
+}
+
+.hold-me__btn:not(.is-holding) .hold-me__fill {
+  transition: transform 0.35s ease-out;
+}
+
+.hold-me__label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0.005em;
+  white-space: normal;
+}
+
+.hold-me__btn.is-holding .hold-me__label {
+  color: var(--color-ink);
+}
+
+.hold-me__caption {
+  margin: 0;
+  padding-right: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  opacity: 0.75;
+}
