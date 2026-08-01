@@ -49,6 +49,9 @@ export const chapters = [
   {
     id: "one-year",
     photos: ["12.jpg", "13.jpg"],
+    // Both shots stay on screen together for the whole chapter, so the year
+    // between them can actually be compared.
+    pairing: true,
     heading: "One year apart",
     lines: [
       "Same two people, twelve months between them.",

@@ -81,15 +81,32 @@
   grid-area: 1 / 1;
   justify-self: center;
   align-self: center;
+}
+
+.cine__popup {
   width: 100%;
+}
+
+/* Fixed height, so a single print and a paired one never shift the column. */
+.cine__frame {
+  height: clamp(13rem, 38dvh, 19rem);
+}
+
+.cine__shot {
+  height: 100%;
+  max-width: 100%;
+  display: grid;
+  place-items: center;
 }
 
 /* --- Photo print: fixed size for every photo --- */
 .print {
   position: relative;
-  margin: 0 auto;
-  width: min(100%, 17.5rem);
-  padding: 0.7rem 0.7rem 2.4rem;
+  height: 100%;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.6rem 0.6rem 1.9rem;
   background: linear-gradient(168deg, #fffdf7 0%, #fbf4ec 100%);
   border-radius: 3px;
   box-shadow:
@@ -99,10 +116,26 @@
   transform: rotate(-1.4deg);
 }
 
-/* The mat. Fixed ratio, so a square, a portrait and a landscape shot all end
-   up on identically sized paper without any of them being cropped. */
+/* Paired chapters sit flat, so the two shots read as one comparison. */
+.print--pair {
+  transform: rotate(-0.6deg);
+}
+
+.print__wells {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* The mat. Height comes from the frame and the ratio sets the width, so a
+   square, a portrait and a landscape shot all land on the same size paper
+   without any of them being cropped. */
 .print__well {
   position: relative;
+  height: 100%;
+  min-width: 0;
   aspect-ratio: 4 / 5;
   display: grid;
   place-items: center;
@@ -227,6 +260,50 @@
   color: rgba(255, 253, 245, 0.45);
 }
 
+/* Shown the moment she lets go */
+.cine__paused {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-align: center;
+  background: rgba(23, 9, 12, 0.72);
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+  pointer-events: none;
+}
+
+.cine__paused-hand {
+  width: clamp(4.5rem, 20vw, 6rem);
+  height: clamp(5.5rem, 24vw, 7.25rem);
+  margin-bottom: 0.75rem;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.55));
+}
+
+.cine__paused-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 6vw, 1.8rem);
+  font-weight: 500;
+  font-style: italic;
+  color: var(--color-cream);
+}
+
+.cine__paused-sub {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 245, 0.6);
+}
+
 /* Closing card */
 .cine__end {
   position: absolute;
@@ -291,7 +368,7 @@
 }
 
 @media (min-width: 700px) {
-  .print {
-    width: min(100%, 19.5rem);
+  .cine__frame {
+    height: min(44dvh, 22rem);
   }
 }

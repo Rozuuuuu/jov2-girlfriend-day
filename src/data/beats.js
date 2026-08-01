@@ -10,31 +10,37 @@ function readingTime(text) {
   return Math.min(MAX_MS, Math.max(MIN_MS, Math.round(words * MS_PER_WORD)));
 }
 
-/** One beat = one line of the letter, paired with the photo showing behind it. */
+/** One beat = one line of the letter, paired with the photo(s) behind it. */
 const raw = chapters.flatMap((chapter, chapterIndex) =>
   chapter.lines.map((text, i) => ({
     id: `${chapter.id}-${i}`,
     chapterIndex,
     heading: chapter.heading,
-    // Walk forward through the chapter's photos and never wrap back to the
-    // first one. Fewer photos than lines just means a photo holds longer.
-    photo:
-      chapter.photos[
-        Math.floor((i * chapter.photos.length) / chapter.lines.length)
-      ],
+    // A `pairing` chapter shows its whole set side by side on every line.
+    // Otherwise walk forward through the photos, never wrapping back to the
+    // first one: fewer photos than lines just means a photo holds longer.
+    photos: chapter.pairing
+      ? chapter.photos
+      : [
+          chapter.photos[
+            Math.floor((i * chapter.photos.length) / chapter.lines.length)
+          ],
+        ],
+    paired: Boolean(chapter.pairing),
     text,
     duration: readingTime(text),
   }))
 );
 
 /**
- * Consecutive beats sharing a photo form one shot. They get the same key, so
- * React keeps the image mounted instead of re-fading it on every line, and a
- * duration covering the whole run so the slow zoom spans it.
+ * Consecutive beats showing the same photo(s) form one shot. They share a key,
+ * so React keeps the images mounted instead of re-fading them on every line,
+ * and a duration covering the whole run so the slow zoom spans it.
  */
 let run = -1;
 raw.forEach((beat, i) => {
-  if (i === 0 || raw[i - 1].photo !== beat.photo) run += 1;
+  const prev = raw[i - 1];
+  if (!prev || prev.photos.join() !== beat.photos.join()) run += 1;
   beat.shotKey = `shot-${run}`;
 });
 

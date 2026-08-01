@@ -18,6 +18,8 @@ const MusicPlayer = forwardRef(function MusicPlayer(_props, ref) {
   const audioRef = useRef(null);
   const fadeRef = useRef(0);
   const primedRef = useRef(false);
+  // Set when she silences it by hand, so resuming a hold won't override her.
+  const mutedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
 
@@ -64,6 +66,24 @@ const MusicPlayer = forwardRef(function MusicPlayer(_props, ref) {
           console.warn("Playback blocked, use the music button:", err);
         });
     },
+    /** Follows the hold: the song stops the moment she lets go. */
+    setActive(active) {
+      const audio = audioRef.current;
+      if (!audio || mutedRef.current) return;
+      if (active && audio.paused) {
+        audio
+          .play()
+          .then(() => {
+            setPlaying(true);
+            if (audio.volume < TARGET_VOLUME) fadeIn(audio);
+          })
+          .catch(() => {});
+      } else if (!active && !audio.paused) {
+        clearInterval(fadeRef.current);
+        audio.pause();
+        setPlaying(false);
+      }
+    },
   }));
 
   function toggle(e) {
@@ -71,6 +91,7 @@ const MusicPlayer = forwardRef(function MusicPlayer(_props, ref) {
     const audio = audioRef.current;
     if (!audio) return;
     if (audio.paused) {
+      mutedRef.current = false;
       audio
         .play()
         .then(() => {
@@ -79,6 +100,7 @@ const MusicPlayer = forwardRef(function MusicPlayer(_props, ref) {
         })
         .catch((err) => console.warn("Could not play audio:", err));
     } else {
+      mutedRef.current = true;
       clearInterval(fadeRef.current);
       audio.pause();
       setPlaying(false);

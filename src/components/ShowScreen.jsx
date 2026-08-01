@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useCallback, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Heart } from "lucide-react";
 import FloatingHearts from "./FloatingHearts";
@@ -9,6 +9,11 @@ import "./ShowScreen.css";
 
 export default function ShowScreen({ isPlaying, onStart }) {
   const musicRef = useRef(null);
+
+  // The song runs only while she is holding.
+  const handleHoldChange = useCallback((holding) => {
+    musicRef.current?.setActive(holding);
+  }, []);
 
   return (
     <motion.div
@@ -44,7 +49,9 @@ export default function ShowScreen({ isPlaying, onStart }) {
       )}
 
       <AnimatePresence>
-        {isPlaying && <CinematicShow key="cine" />}
+        {isPlaying && (
+          <CinematicShow key="cine" onHoldChange={handleHoldChange} />
+        )}
       </AnimatePresence>
 
       <AnimatePresence>

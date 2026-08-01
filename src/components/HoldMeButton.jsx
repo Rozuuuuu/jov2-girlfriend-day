@@ -1,11 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import HoldHand from "./HoldHand";
 import "./HoldMeButton.css";
 
 const HOLD_MS = 1400;
+const RING_R = 46;
+const RING_C = 2 * Math.PI * RING_R;
 
 /**
- * Press and hold. Releasing early rewinds the fill and nothing happens.
+ * Press and hold. Releasing early rewinds the ring and nothing happens.
  *
  * `onPrime` fires on pointerdown, inside the real user gesture, so the audio
  * element can be unlocked before the hold completes.
@@ -61,11 +64,17 @@ export default function HoldMeButton({ onPrime, onComplete }) {
       className="hold-me"
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.85, y: 20 }}
+      exit={{ opacity: 0, scale: 0.9, y: 16 }}
       transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }}
     >
+      <p className="hold-me__label">
+        {holding
+          ? "I’ve got you. Don’t let go…"
+          : "Hold me please, I want to take you and guide you"}
+      </p>
+
       <motion.button
-        className={`hold-me__btn ${holding ? "is-holding" : ""}`}
+        className={`hold-me__pad ${holding ? "is-holding" : ""}`}
         onPointerDown={begin}
         onPointerUp={cancel}
         onPointerLeave={cancel}
@@ -75,27 +84,32 @@ export default function HoldMeButton({ onPrime, onComplete }) {
           if (e.key === " " || e.key === "Enter") begin(e);
         }}
         onKeyUp={cancel}
-        animate={holding ? { scale: 1.06 } : { scale: [1, 1.04, 1] }}
+        aria-label="Press and hold to begin"
+        animate={holding ? { scale: 1.04 } : { scale: [1, 1.035, 1] }}
         transition={
           holding
             ? { duration: 0.25 }
-            : { duration: 2.4, repeat: Infinity, ease: "easeInOut" }
+            : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
         }
       >
-        <span
-          className="hold-me__fill"
-          style={{ transform: `scaleX(${progress})` }}
-        />
-        <span className="hold-me__label">
-          {holding
-            ? "I've got you. Don't let go…"
-            : "Hold me please, I want to take you and guide you"}
+        <svg className="hold-me__ring" viewBox="0 0 100 100" aria-hidden="true">
+          <circle className="hold-me__ring-track" cx="50" cy="50" r={RING_R} />
+          <circle
+            className="hold-me__ring-fill"
+            cx="50"
+            cy="50"
+            r={RING_R}
+            strokeDasharray={RING_C}
+            strokeDashoffset={RING_C * (1 - progress)}
+          />
+        </svg>
+
+        <span className="hold-me__hand">
+          <HoldHand holding={holding} />
         </span>
       </motion.button>
 
-      <p className="hold-me__caption">
-        {holding ? "ako ni" : "press and hold"}
-      </p>
+      <p className="hold-me__caption">{holding ? "ako ni" : "press and hold"}</p>
     </motion.div>
   );
 }
