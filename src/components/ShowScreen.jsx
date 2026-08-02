@@ -38,10 +38,9 @@ export default function ShowScreen({ isPlaying, onStart }) {
 
           <div className="show__idle">
             <div className="show__lede">
-              <p>Wala man ko ara Cebu karon.</p>
+              <p>Happy Girlfriend&rsquo;s Day, Love.</p>
               <p className="show__lede-sub">
-                So hold this instead, and act like it&rsquo;s me. I&rsquo;ll take it
-                from there.
+                So hold this instead, and act like it&rsquo;s me.
               </p>
             </div>
           </div>

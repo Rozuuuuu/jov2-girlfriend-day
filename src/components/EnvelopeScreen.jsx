@@ -38,7 +38,7 @@ export default function EnvelopeScreen({ onOpen }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.35 }}
         >
-          Happy Girlfriend&rsquo;s Day Daii🫶
+          Happy Girlfriend&rsquo;s Day Lovee🫶
         </motion.h1>
 
         <motion.button
